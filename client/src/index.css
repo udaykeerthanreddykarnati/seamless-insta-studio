@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-studio-bg: #0b0b0d;
+  --color-studio-surface: #121216;
+  --color-studio-panel: #17171c;
+  --color-studio-elevated: #1e1e24;
+  --color-studio-border: #27272e;
+  --color-studio-border-strong: #383842;
+  --color-studio-text: #f4f4f6;
+  --color-studio-muted: #9898a6;
+  --color-studio-accent: #f4f4f5;
+  --color-studio-accent-hover: #ffffff;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background-color: var(--color-studio-bg);
+    color: var(--color-studio-text);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: var(--color-studio-bg);
+  }
+
+  /* Subtle studio scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.28);
+  }
+
+  /* Clean range sliders (layered so Tailwind width utilities take precedence) */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.16);
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #f4f4f5;
+    border: 2px solid #0b0b0d;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    transition: transform 120ms ease, background-color 120ms ease;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+    background: #ffffff;
+  }
+
+  input[type="range"]:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.24), 0 1px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #f4f4f5;
+    border: 2px solid #0b0b0d;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    transition: transform 120ms ease, background-color 120ms ease;
+  }
+
+  input[type="range"]::-moz-range-thumb:hover {
+    transform: scale(1.12);
+    background: #ffffff;
+  }
+}
+
+/* Lightweight film grain preview overlay */
+.studio-grain-overlay {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+}
